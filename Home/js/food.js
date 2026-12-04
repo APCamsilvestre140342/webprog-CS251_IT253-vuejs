@@ -2,7 +2,7 @@ const app2 = Vue.createApp({
    data() {
     return {
       manyFoods: [
-        {name: 'Burrito', url: 'ihttps://www.w3schools.com/vue/img_burrito.svg'},
+        {name: 'Burrito', url: 'https://www.w3schools.com/vue/img_burrito.svg'},
         {name: 'Salad', url: 'https://www.w3schools.com/vue/img_salad.svg'},
         {name: 'Cake', url: 'https://www.w3schools.com/vue/img_cake.svg'},
         {name: 'Soup', url: 'https://www.w3schools.com/vue/img_soup.svg'},
