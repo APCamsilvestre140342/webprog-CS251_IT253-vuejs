@@ -1,6 +1,6 @@
 <template>
   <h1>{{ message }}</h1>
-  <h2> Added this line via github.dev VS code for this task 6 <h2>
+  <h2> Added this line via github.dev VS code for this task 6 </h2>
 </template>
 
 <script>
