@@ -814,7 +814,6 @@ img {
   border: 3px solid;
   border-color: #ffffff #808080 #808080 #ffffff;
   background-color: #c3c3c3;
-  padding: 10px;
 }
 
 .facts ul {
