@@ -4,7 +4,7 @@
   <food-item2/>
 
   <h1>Personal Profile</h1>
-  <personal-profile>
+  <personal-profile/>
 </template>
 
 <script></script>
