@@ -176,23 +176,24 @@
             </tbody>
           </table>
 
-          <div class="modal fade" ref="photoModal" tabindex="-1" aria-hidden="true">
+          <div class="modal fade show d-block" v-if="showModal" tabindex="-1" @click.self="closePhoto">
             <div class="modal-dialog modal-dialog-centered modal-lg">
               <div class="modal-content photo-modal">
                 <div class="modal-header">
                   <h5 class="modal-title">{{ selected.title }}</h5>
-                  <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                  <button type="button" class="btn-close btn-close-white" aria-label="Close" @click="closePhoto"></button>
                 </div>
                 <div class="modal-body text-center">
                   <img :src="photoSrc(selected)" :alt="selected.title" class="img-fluid rounded">
                 </div>
                 <div class="modal-footer">
                   <a class="btn btn-outline-secondary" :href="photoSrc(selected)" target="_blank" rel="noopener noreferrer">Open full size ↗</a>
-                  <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+                  <button type="button" class="btn btn-primary" @click="closePhoto">Close</button>
                 </div>
               </div>
             </div>
           </div>
+          <div class="modal-backdrop fade show" v-if="showModal"></div>
         </section>
 
         <section id="guestbook" class="window">
@@ -374,7 +375,7 @@ const photos = [
 ];
 
 export default {
-  name: "ProfilePage",
+  name: "PersonalProfile",
 
   data() {
     return {
@@ -389,6 +390,7 @@ export default {
       photos: photos,
       category: "all",
       selected: photos[0],
+      showModal: false,
       filters: [
         { name: "All", cat: "all" },
         { name: "Elementary", cat: "elem" },
@@ -507,8 +509,11 @@ export default {
 
     openPhoto(photo) {
       this.selected = photo;
-      let popup = window.bootstrap.Modal.getOrCreateInstance(this.$refs.photoModal);
-      popup.show();
+      this.showModal = true;
+    },
+
+    closePhoto() {
+      this.showModal = false;
     },
 
     stars(number) {
@@ -550,6 +555,7 @@ export default {
 </script>
 
 <style>
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css");
 @import url("https://fonts.googleapis.com/css2?family=VT323&display=swap");
 
 * {
